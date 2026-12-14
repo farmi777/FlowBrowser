@@ -1,0 +1,37 @@
+{
+  "name": "flowbrowser",
+  "version": "1.0.0",
+  "description": "FlowBrowser — быстрый и приватный десктопный браузер",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win",
+    "dist": "electron-builder --win --publish never"
+  },
+  "author": "farmideveloper",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.3.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.farmideveloper.flowbrowser",
+    "productName": "FlowBrowser",
+    "copyright": "© 2024 farmideveloper",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "index.html", "styles.css", "renderer.js", "package.json"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "artifactName": "FlowBrowser-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "FlowBrowser",
+      "installerHeaderIcon": "icon.ico"
+    }
+  }
+}
